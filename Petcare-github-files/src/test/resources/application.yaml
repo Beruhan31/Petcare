@@ -1,0 +1,16 @@
+# Ρυθμίσεις μόνο για τα tests (βάση H2 στη μνήμη, ψεύτικα κλειδιά)
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:h2:mem:petcare}
+    username: ${TEST_DB_USER:sa}
+    password: ${TEST_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+app:
+  jwt:
+    secret: only-for-tests-only-for-tests-only-for-tests
+    ttl-minutes: 60
+  seed:
+    vet-password: test-vet-password
